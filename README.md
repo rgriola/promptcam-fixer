@@ -65,10 +65,20 @@ The [CI workflow](.github/workflows/ci.yml) runs on pull requests, pushes to
 `main` or `master`, and manual dispatches. It checks SwiftLint and SwiftFormat,
 regenerates the project with XcodeGen, and runs the unit tests serially on an
 iPhone simulator using Xcode 26.3 and iOS 26.2. Tool versions are pinned and
-simulator builds do not require signing credentials.
+simulator builds do not require signing credentials. CI also runs CodeQL's
+manual Swift analysis during the existing simulator build/test, so it does not
+add a second Xcode build. The `Lint & Format` and `Build & Test` job names are
+unchanged; CodeQL analysis or upload failures fail `Build & Test`.
 
 Failed test runs upload an `.xcresult` bundle when available. Simulator CI does
 not replace UI testing or physical-device checks of camera, audio, and recording.
+GitHub Actions are pinned to verified release commit SHAs and Dependabot checks
+for action updates weekly. This public repository is eligible for CodeQL advanced
+setup; fork pull requests use the `pull_request` event and GitHub's code-scanning
+upload exception for PR results. Private-fork workflow runs remain subject to
+GitHub's fork-workflow setting. No Swift package update source is configured
+because the project has no Swift package manifest or lockfile. Xcode Cloud's
+manual delivery remains separate and unchanged.
 
 ## Test coverage
 
